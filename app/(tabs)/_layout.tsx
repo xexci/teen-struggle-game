@@ -1,5 +1,6 @@
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Text } from "react-native";
 
 import { HapticTab } from "@/components/haptic-tab";
 import { IconSymbol } from "@/components/ui/icon-symbol";
@@ -33,6 +34,42 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="scenarios"
+        options={{
+          title: "Situations",
+          tabBarIcon: ({ color }) => (
+            <Text style={{ fontSize: 20, color, lineHeight: 24 }}>📋</Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="family"
+        options={{
+          title: "Family",
+          tabBarIcon: ({ color }) => (
+            <Text style={{ fontSize: 20, color, lineHeight: 24 }}>👨‍👩‍👧</Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="stats"
+        options={{
+          title: "Stats",
+          tabBarIcon: ({ color }) => (
+            <Text style={{ fontSize: 20, color, lineHeight: 24 }}>📊</Text>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "Settings",
+          tabBarIcon: ({ color }) => (
+            <Text style={{ fontSize: 20, color, lineHeight: 24 }}>⚙️</Text>
+          ),
         }}
       />
     </Tabs>
