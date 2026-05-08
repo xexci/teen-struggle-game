@@ -14,11 +14,10 @@ const TONE_EMOJI: Record<string, string> = {
 };
 
 const TONE_COLOR: Record<string, string> = {
-  honest: "bg-blue-100 dark:bg-blue-900 border-blue-300 dark:border-blue-700",
-  sarcastic:
-    "bg-orange-100 dark:bg-orange-900 border-orange-300 dark:border-orange-700",
-  avoidant: "bg-gray-100 dark:bg-gray-800 border-gray-300 dark:border-gray-700",
-  empathetic: "bg-green-100 dark:bg-green-900 border-green-300 dark:border-green-700",
+  honest: "bg-blue-100 border-blue-300",
+  sarcastic: "bg-orange-100 border-orange-300",
+  avoidant: "bg-gray-100 border-gray-300",
+  empathetic: "bg-green-100 border-green-300",
 };
 
 export default function ScenarioDetailScreen() {
@@ -106,7 +105,7 @@ export default function ScenarioDetailScreen() {
           </View>
 
           {/* Scenario Description */}
-          <View className="bg-blue-50 dark:bg-blue-950 rounded-2xl p-4 border border-blue-200 dark:border-blue-800">
+          <View className="bg-blue-50 rounded-2xl p-4 border border-blue-200">
             <Text className="text-base text-foreground leading-relaxed">
               {scenario.description}
             </Text>

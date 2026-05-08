@@ -56,7 +56,7 @@ export default function StatsScreen() {
               </View>
               <View className="h-4 bg-border rounded-full overflow-hidden">
                 <View
-                  className="bg-gradient-to-r from-primary to-success h-full"
+                  className="bg-primary h-full"
                   style={{
                     width: `${state.player.storyProgress}%`,
                   }}
@@ -155,11 +155,11 @@ export default function StatsScreen() {
           </View>
 
           {/* Info */}
-          <View className="bg-green-50 dark:bg-green-950 rounded-xl p-4 border border-green-200 dark:border-green-800">
-            <Text className="text-xs font-semibold text-green-900 dark:text-green-100 mb-1">
+          <View className="bg-green-50 rounded-xl p-4 border border-green-200">
+            <Text className="text-xs font-semibold text-green-900 mb-1">
               ✨ Keep Playing
             </Text>
-            <Text className="text-xs text-green-800 dark:text-green-200 leading-relaxed">
+            <Text className="text-xs text-green-800 leading-relaxed">
               Your progress is automatically saved. Continue playing to unlock new
               scenarios, achievements, and deepen your relationships with family
               members.

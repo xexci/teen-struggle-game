@@ -197,11 +197,11 @@ export default function HomeScreen() {
           </View>
 
           {/* Story Tip */}
-          <View className="bg-blue-50 dark:bg-blue-950 rounded-xl p-4 border border-blue-200 dark:border-blue-800">
-            <Text className="text-xs font-semibold text-blue-900 dark:text-blue-100 mb-1">
+          <View className="bg-blue-50 rounded-xl p-4 border border-blue-200">
+            <Text className="text-xs font-semibold text-blue-900 mb-1">
               💡 Tip
             </Text>
-            <Text className="text-xs text-blue-800 dark:text-blue-200 leading-relaxed">
+            <Text className="text-xs text-blue-800 leading-relaxed">
               Your choices matter. Different responses lead to different outcomes
               and relationship changes. Be honest, empathetic, or sarcastic—each
               has consequences.

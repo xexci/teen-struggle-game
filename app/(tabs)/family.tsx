@@ -48,7 +48,7 @@ export default function FamilyScreen() {
           </View>
 
           {/* Living Room Background */}
-          <View className="bg-gradient-to-b from-orange-100 to-yellow-50 dark:from-orange-900 dark:to-yellow-900 rounded-2xl p-6 min-h-64 border border-border">
+          <View className="bg-orange-100 rounded-2xl p-6 min-h-64 border border-border">
             <Text className="text-center text-5xl mb-4">🏠</Text>
             <Text className="text-center text-sm text-muted">
               A cozy living room where family moments happen
@@ -134,11 +134,11 @@ export default function FamilyScreen() {
           </View>
 
           {/* Tips */}
-          <View className="bg-purple-50 dark:bg-purple-950 rounded-xl p-4 border border-purple-200 dark:border-purple-800">
-            <Text className="text-xs font-semibold text-purple-900 dark:text-purple-100 mb-1">
+          <View className="bg-purple-50 rounded-xl p-4 border border-purple-200">
+            <Text className="text-xs font-semibold text-purple-900 mb-1">
               💬 Communication Tips
             </Text>
-            <Text className="text-xs text-purple-800 dark:text-purple-200 leading-relaxed">
+            <Text className="text-xs text-purple-800 leading-relaxed">
               Different family members respond to different communication styles.
               Pay attention to what works best with each person. Building
               relationships takes time and consistent effort.

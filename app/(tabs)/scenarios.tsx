@@ -133,11 +133,11 @@ export default function ScenariosScreen() {
           </View>
 
           {/* Info Box */}
-          <View className="bg-amber-50 dark:bg-amber-950 rounded-xl p-4 border border-amber-200 dark:border-amber-800">
-            <Text className="text-xs font-semibold text-amber-900 dark:text-amber-100 mb-1">
+          <View className="bg-amber-50 rounded-xl p-4 border border-amber-200">
+            <Text className="text-xs font-semibold text-amber-900 mb-1">
               ℹ️ How It Works
             </Text>
-            <Text className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+            <Text className="text-xs text-amber-800 leading-relaxed">
               Each scenario has 3 response options. Your choice affects your mood,
               stress level, and relationships. Some choices are more effective than
               others depending on the situation.
