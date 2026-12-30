@@ -14,6 +14,7 @@ import {
 } from "./game-state";
 import { applyDailyReset, isNewDay } from "./daily-system";
 import { checkNewAchievements } from "./achievements";
+import { syncCriticalStressNotification } from "./notifications";
 
 interface GameContextType {
   state: GameState;
@@ -50,6 +51,9 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!isLoading) {
       saveGameState();
+      void AsyncStorage.getItem("TEENAGE_TRIALS_NOTIFICATIONS_ENABLED").then((value) =>
+        syncCriticalStressNotification(state.player.stress, value !== "false"),
+      );
     }
   }, [state, isLoading]);
 

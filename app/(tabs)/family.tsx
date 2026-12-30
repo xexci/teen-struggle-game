@@ -1,6 +1,7 @@
-import { ScrollView, Text, View, Pressable } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
+import { HapticPressable } from "@/components/haptic-pressable";
 import { useGame } from "@/lib/game-provider";
 
 const FAMILY_EMOJI: Record<string, string> = {
@@ -36,9 +37,9 @@ export default function FamilyScreen() {
         <View className="gap-6 pb-8">
           {/* Header */}
           <View className="gap-2">
-            <Pressable onPress={() => router.back()}>
+            <HapticPressable onPress={() => router.back()}>
               <Text className="text-base font-semibold text-primary">← Back</Text>
-            </Pressable>
+            </HapticPressable>
             <Text className="text-3xl font-bold text-foreground">
               Family Room
             </Text>
@@ -62,7 +63,7 @@ export default function FamilyScreen() {
             </Text>
 
             {Object.entries(state.family).map(([key, member]) => (
-              <Pressable
+              <HapticPressable
                 key={key}
                 onPress={() => handleFamilyMemberPress(key)}
                 style={({ pressed }) => [
@@ -129,7 +130,7 @@ export default function FamilyScreen() {
                     Tap to talk →
                   </Text>
                 </View>
-              </Pressable>
+              </HapticPressable>
             ))}
           </View>
 

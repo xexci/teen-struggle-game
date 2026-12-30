@@ -1,9 +1,13 @@
-import { ScrollView, Text, View, Pressable, Alert } from "react-native";
+import { ScrollView, Text, View, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
+import { HapticPressable } from "@/components/haptic-pressable";
 import { useGame } from "@/lib/game-provider";
 import { useColorScheme } from "@/hooks/use-color-scheme";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { scheduleDailyScenarioReminder } from "@/lib/notifications";
+import { SOUND_ENABLED_KEY } from "@/lib/audio-feedback";
 
 export default function SettingsScreen() {
   const router = useRouter();
@@ -11,6 +15,18 @@ export default function SettingsScreen() {
   const colorScheme = useColorScheme();
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+
+  useEffect(() => {
+    void (async () => {
+      const [sound, notifications] = await Promise.all([
+        AsyncStorage.getItem(SOUND_ENABLED_KEY),
+        AsyncStorage.getItem("TEENAGE_TRIALS_NOTIFICATIONS_ENABLED"),
+      ]);
+      if (sound !== null) setSoundEnabled(sound !== "false");
+      if (notifications !== null) setNotificationsEnabled(notifications !== "false");
+      await scheduleDailyScenarioReminder(notifications !== "false");
+    })();
+  }, []);
 
   const handleResetGame = () => {
     Alert.alert(
@@ -43,9 +59,9 @@ export default function SettingsScreen() {
         <View className="gap-6 pb-8">
           {/* Header */}
           <View className="gap-2">
-            <Pressable onPress={() => router.back()}>
+            <HapticPressable onPress={() => router.back()}>
               <Text className="text-base font-semibold text-primary">← Back</Text>
-            </Pressable>
+            </HapticPressable>
             <Text className="text-3xl font-bold text-foreground">
               Settings
             </Text>
@@ -59,8 +75,12 @@ export default function SettingsScreen() {
             <Text className="text-lg font-bold text-foreground">
               Audio
             </Text>
-            <Pressable
-              onPress={() => setSoundEnabled(!soundEnabled)}
+            <HapticPressable
+              onPress={() => {
+                const next = !soundEnabled;
+                setSoundEnabled(next);
+                void AsyncStorage.setItem(SOUND_ENABLED_KEY, String(next));
+              }}
               style={({ pressed }) => [
                 {
                   opacity: pressed ? 0.7 : 1,
@@ -80,7 +100,7 @@ export default function SettingsScreen() {
                   {soundEnabled ? "🔊" : "🔇"}
                 </Text>
               </View>
-            </Pressable>
+            </HapticPressable>
           </View>
 
           {/* Notification Settings */}
@@ -88,8 +108,13 @@ export default function SettingsScreen() {
             <Text className="text-lg font-bold text-foreground">
               Notifications
             </Text>
-            <Pressable
-              onPress={() => setNotificationsEnabled(!notificationsEnabled)}
+            <HapticPressable
+              onPress={() => {
+                const next = !notificationsEnabled;
+                setNotificationsEnabled(next);
+                void AsyncStorage.setItem("TEENAGE_TRIALS_NOTIFICATIONS_ENABLED", String(next));
+                void scheduleDailyScenarioReminder(next);
+              }}
               style={({ pressed }) => [
                 {
                   opacity: pressed ? 0.7 : 1,
@@ -109,7 +134,7 @@ export default function SettingsScreen() {
                   {notificationsEnabled ? "🔔" : "🔕"}
                 </Text>
               </View>
-            </Pressable>
+            </HapticPressable>
           </View>
 
           {/* Display Settings */}
@@ -165,7 +190,7 @@ export default function SettingsScreen() {
             <Text className="text-lg font-bold text-foreground">
               Data Management
             </Text>
-            <Pressable
+            <HapticPressable
               onPress={handleResetGame}
               style={({ pressed }) => [
                 {
@@ -181,7 +206,7 @@ export default function SettingsScreen() {
                   Start over from the beginning. This cannot be undone.
                 </Text>
               </View>
-            </Pressable>
+            </HapticPressable>
           </View>
 
           {/* Credits */}

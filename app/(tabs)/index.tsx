@@ -1,6 +1,7 @@
-import { ScrollView, Text, View, Pressable, FlatList } from "react-native";
+import { ScrollView, Text, View, FlatList } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
+import { HapticPressable } from "@/components/haptic-pressable";
 import { useGame } from "@/lib/game-provider";
 import { SCENARIOS } from "@/lib/scenarios";
 import { useColors } from "@/hooks/use-colors";
@@ -88,7 +89,7 @@ export default function HomeScreen() {
               Family Status
             </Text>
             {Object.entries(state.family).map(([key, member]) => (
-              <Pressable
+              <HapticPressable
                 key={key}
                 onPress={() => router.push("/family")}
                 style={({ pressed }) => [
@@ -120,7 +121,7 @@ export default function HomeScreen() {
                     </View>
                   </View>
                 </View>
-              </Pressable>
+              </HapticPressable>
             ))}
           </View>
 
@@ -130,7 +131,7 @@ export default function HomeScreen() {
               What would you like to do?
             </Text>
             <View className="gap-2">
-              <Pressable
+              <HapticPressable
                 onPress={() => router.push("/scenarios")}
                 style={({ pressed }) => [
                   {
@@ -144,9 +145,9 @@ export default function HomeScreen() {
                     📋 Today's Situations
                   </Text>
                 </View>
-              </Pressable>
+              </HapticPressable>
 
-              <Pressable
+              <HapticPressable
                 onPress={() => router.push("/family")}
                 style={({ pressed }) => [
                   {
@@ -160,9 +161,9 @@ export default function HomeScreen() {
                     👨‍👩‍👧 Family Room
                   </Text>
                 </View>
-              </Pressable>
+              </HapticPressable>
 
-              <Pressable
+              <HapticPressable
                 onPress={() => router.push("/stats")}
                 style={({ pressed }) => [
                   {
@@ -176,9 +177,9 @@ export default function HomeScreen() {
                     📊 Progress
                   </Text>
                 </View>
-              </Pressable>
+              </HapticPressable>
 
-              <Pressable
+              <HapticPressable
                 onPress={() => router.push("/settings")}
                 style={({ pressed }) => [
                   {
@@ -192,7 +193,7 @@ export default function HomeScreen() {
                     ⚙️ Settings
                   </Text>
                 </View>
-              </Pressable>
+              </HapticPressable>
             </View>
           </View>
 

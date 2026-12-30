@@ -1,5 +1,6 @@
 import { PropsWithChildren, useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, View } from "react-native";
+import { HapticPressable } from "@/components/haptic-pressable";
 
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
@@ -10,10 +11,9 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
 
   return (
     <View className="bg-background">
-      <TouchableOpacity
+      <HapticPressable
         className="flex-row items-center gap-1.5"
         onPress={() => setIsOpen((value) => !value)}
-        activeOpacity={0.8}
       >
         <IconSymbol
           name="chevron.right"
@@ -23,7 +23,7 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
           style={{ transform: [{ rotate: isOpen ? "90deg" : "0deg" }] }}
         />
         <Text className="text-base font-semibold text-foreground">{title}</Text>
-      </TouchableOpacity>
+      </HapticPressable>
       {isOpen && <View className="mt-1.5 ml-6">{children}</View>}
     </View>
   );

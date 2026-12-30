@@ -1,10 +1,12 @@
-import { ScrollView, Text, View, Pressable, Modal } from "react-native";
+import { ScrollView, Text, View, Modal } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
+import { HapticPressable } from "@/components/haptic-pressable";
 import { useGame } from "@/lib/game-provider";
 import { SCENARIOS } from "@/lib/scenarios";
 import { useState } from "react";
-import * as Haptics from "expo-haptics";
+import { haptic } from "@/lib/haptics";
+import { playAudioCue } from "@/lib/audio-feedback";
 
 const TONE_EMOJI: Record<string, string> = {
   honest: "💬",
@@ -36,12 +38,12 @@ export default function ScenarioDetailScreen() {
           <Text className="text-lg font-bold text-foreground">
             Scenario not found
           </Text>
-          <Pressable
+          <HapticPressable
             onPress={() => router.back()}
             className="mt-4 px-4 py-2 bg-primary rounded-lg"
           >
             <Text className="text-background font-semibold">Go Back</Text>
-          </Pressable>
+          </HapticPressable>
         </View>
       </ScreenContainer>
     );
@@ -52,13 +54,18 @@ export default function ScenarioDetailScreen() {
     if (!choice) return;
 
     setSelectedChoice(choiceId);
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    haptic.medium();
 
     // Make the choice
     await makeChoice(scenario, choice, scenario.familyMember);
 
     // Show result
     setShowResult(true);
+    haptic.success();
+    void playAudioCue("scenario-complete");
+    if (choice.consequences.relationshipChange !== 0) {
+      void playAudioCue("relationship-change");
+    }
 
     // Auto-dismiss after 2 seconds
     setTimeout(() => {
@@ -79,9 +86,9 @@ export default function ScenarioDetailScreen() {
         <View className="gap-6 pb-8">
           {/* Header */}
           <View className="gap-2">
-            <Pressable onPress={() => router.back()}>
+            <HapticPressable onPress={() => router.back()}>
               <Text className="text-base font-semibold text-primary">← Back</Text>
-            </Pressable>
+            </HapticPressable>
             <Text className="text-3xl font-bold text-foreground">
               {scenario.title}
             </Text>
@@ -118,7 +125,7 @@ export default function ScenarioDetailScreen() {
             </Text>
 
             {scenario.choices.map((choice) => (
-              <Pressable
+              <HapticPressable
                 key={choice.id}
                 onPress={() => handleChoiceSelect(choice.id)}
                 disabled={showResult}
@@ -189,7 +196,7 @@ export default function ScenarioDetailScreen() {
                     </View>
                   </View>
                 </View>
-              </Pressable>
+              </HapticPressable>
             ))}
           </View>
 

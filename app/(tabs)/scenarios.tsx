@@ -1,6 +1,7 @@
-import { ScrollView, Text, View, Pressable, FlatList } from "react-native";
+import { ScrollView, Text, View, FlatList } from "react-native";
 import { useRouter } from "expo-router";
 import { ScreenContainer } from "@/components/screen-container";
+import { HapticPressable } from "@/components/haptic-pressable";
 import { useGame } from "@/lib/game-provider";
 import { getDailyScenarios, SCENARIOS } from "@/lib/scenarios";
 import { useState, useEffect } from "react";
@@ -39,9 +40,9 @@ export default function ScenariosScreen() {
         <View className="gap-4 pb-8">
           {/* Header */}
           <View className="gap-2">
-            <Pressable onPress={() => router.back()}>
+            <HapticPressable onPress={() => router.back()}>
               <Text className="text-base font-semibold text-primary">← Back</Text>
-            </Pressable>
+            </HapticPressable>
             <Text className="text-3xl font-bold text-foreground">
               Today's Situations
             </Text>
@@ -53,7 +54,7 @@ export default function ScenariosScreen() {
           {/* Scenarios List */}
           <View className="gap-3">
             {scenarios.map((scenario) => (
-              <Pressable
+              <HapticPressable
                 key={scenario.id}
                 onPress={() => handleScenarioPress(scenario)}
                 style={({ pressed }) => [
@@ -128,7 +129,7 @@ export default function ScenariosScreen() {
                     Tap to explore →
                   </Text>
                 </View>
-              </Pressable>
+              </HapticPressable>
             ))}
           </View>
 
